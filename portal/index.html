@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trainee portal | MSHTFI</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123d22">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="portal.css?v=20261214a">
+</head>
+<body>
+
+<!-- SIGN IN -->
+<section class="signin" id="signin">
+  <div class="si-card">
+    <img src="../img/seal.png" width="748" height="748" alt="MSHTFI seal" class="si-seal">
+    <h1>Trainee portal</h1>
+    <p class="si-sub">Medical Skin Health Training Foundation, Inc.</p>
+    <form id="siForm">
+      <label>Email<input type="email" id="siEmail" value="ana.reyes@example.com" autocomplete="username"></label>
+      <label>Password<input type="password" value="demo-password" autocomplete="current-password"></label>
+      <button class="btn btn-gold" type="submit">Sign in</button>
+    </form>
+    <p class="si-or">Demo: open the portal as</p>
+    <div class="si-roles">
+      <button data-role="trainee">Trainee</button>
+      <button data-role="faculty">Faculty</button>
+      <button data-role="admin">Admin office</button>
+    </div>
+    <p class="demo-note">Demo with sample people and numbers. Nothing you enter leaves this browser.</p>
+    <a class="si-back" href="../">Back to the website</a>
+  </div>
+</section>
+
+<!-- APP -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a class="side-brand" href="../"><img src="../img/seal-128.png" width="40" height="40" alt=""><span><b>MSHTFI</b><i>Trainee portal</i></span></a>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="me" id="me"></div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div><p class="crumb" id="crumb"></p><h1 id="title"></h1></div>
+      <span class="demo-pill">Demo data</span>
+    </header>
+    <div id="view"></div>
+  </main>
+  <nav class="bottom" id="bottom"></nav>
+</div>
+
+<!-- dialog: log a case -->
+<dialog id="caseDlg">
+  <form method="dialog" id="caseForm">
+    <h2>Log a case</h2>
+    <label>Date<input type="date" name="date" required></label>
+    <label>Category<select name="cat" id="catSel"></select></label>
+    <label>Training site<select name="site" id="siteSel"></select></label>
+    <label>Supervising doctor<select name="sup" id="supSel"></select></label>
+    <label>Chart case code<input name="code" placeholder="Example: MSH-24-0815" required></label>
+    <label>Note<textarea name="note" rows="3" placeholder="Procedure, settings or outcome. No patient names."></textarea></label>
+    <div class="dlg-row"><button value="cancel" class="btn btn-line" formnovalidate>Cancel</button><button value="ok" class="btn btn-gold">Save case</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js?v=20261214a"></script>
+<script src="portal.js?v=20261214a"></script>
+</body>
+</html>
